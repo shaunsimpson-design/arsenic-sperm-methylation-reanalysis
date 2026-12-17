@@ -1,0 +1,5 @@
+decision rule,hypoDMCs,hyperDMCs,total,note
+"published (methylKit defaults: SLIM, no overdispersion)",2958,905,3863,as reported
+"this reanalysis, Benjamini-Hochberg",0,0,0,q <= 0.01 and >= 10 points
+"this reanalysis, BH + overdispersion (mice as replicates)",0,0,0,q <= 0.01 and >= 10 points
+"this reanalysis, uncorrected p <= 0.01",7553,2470,10023,no multiple-testing correction
