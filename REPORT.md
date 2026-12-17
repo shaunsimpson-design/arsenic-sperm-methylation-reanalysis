@@ -7,8 +7,9 @@ statistics.
 
 **One sentence:** the paper's genome-wide conclusion reproduces cleanly and
 convincingly, but its list of 3,863 differentially methylated cytosines does not
-survive standard multiple-testing control, and at this sequencing depth no such
-list could.
+reproduce at all -- not under standard multiple-testing control, and not under
+the paper's own tool run with the paper's own default settings, which return
+zero.
 
 ![Reanalysis of GSE150650](arsenic_rrbs_reanalysis.png)
 
@@ -53,9 +54,12 @@ dataset supports that claim strongly.**
 
 | Decision rule | hypoDMCs | hyperDMCs |
 |---|---|---|
-| Published (methylKit defaults) | 2,958 | 905 |
-| Same test, Benjamini-Hochberg | 0 | 0 |
-| Same test, BH plus overdispersion correction | 0 | 0 |
+| Published figures (methylKit 0.9.4) | 2,958 | 905 |
+| methylKit 1.36, paper's defaults (SLIM, no overdispersion) | 0 | 0 |
+| methylKit 1.36, Benjamini-Hochberg | 0 | 0 |
+| methylKit 1.36, BH + overdispersion (MN) | 0 | 0 |
+| This reanalysis in Python, Benjamini-Hochberg | 0 | 0 |
+| This reanalysis in Python, BH + overdispersion | 0 | 0 |
 
 Not a single CpG clears q <= 0.01 with a 10-point difference once p-values are
 corrected by Benjamini-Hochberg. The per-CpG test used here is the one methylKit's
@@ -90,24 +94,36 @@ There is genuine signal in the p-values: 34,991 CpGs fall below p = 0.01 where
 The signal is real. It is just spread too thinly across too many sites for any one
 site to be named at this depth.
 
-## Why the published analysis produced a list anyway
+## Why the published analysis produced a list: still open
 
-methylKit's `calculateDiffMeth` defaults to `adjust = "SLIM"` for multiple testing
-and `overdispersion = "none"`
+The obvious candidate was methylKit's defaults. `calculateDiffMeth` defaults to
+`adjust = "SLIM"` rather than Benjamini-Hochberg, and to `overdispersion = "none"`,
+which treats each sequencing read as an independent observation
 ([Akalin et al. 2012](https://doi.org/10.1186/gb-2012-13-10-r87); package
-documentation). The paper's methods specify the logistic regression and the
-q <= 0.01 and 10% thresholds but do not name a correction method, so the defaults
-apply. Both defaults push in the same direction here:
+documentation). The paper names the logistic regression and the thresholds but not
+a correction method, so the defaults applied. Both would inflate a DMC count.
 
-- `overdispersion = "none"` treats each sequencing read as an independent
-  observation. In this data the ten mice differ from one another about 35 times
-  more than read sampling alone predicts (between-mouse SD 0.097 points, against
-  0.0028 expected). Treating reads as replicates inflates every per-site test.
-- `adjust = "SLIM"` is not Benjamini-Hochberg. Running the same p-values through
-  BH, as above, returns nothing.
+`analysis/methylkit_dmc.R` tested this directly, running methylKit 1.36 on these
+files under the paper's exact defaults. It returns **zero** -- the same as
+Benjamini-Hochberg, and the same as the independent Python implementation. So the
+SLIM default is not the explanation, and neither is the overdispersion default.
 
-`analysis/methylkit_dmc.R` settles this directly: it runs real methylKit on these
-files under all three rules, changing nothing but those two arguments.
+That leaves the mechanism unresolved. What remains:
+
+- **methylKit version.** The paper used 0.9.4; this run used 1.36. The package was
+  substantially rewritten between those releases, the differential-methylation code
+  included. Building 0.9.4 against R 4.6 is not realistic, so this is hard to test.
+- **Upstream processing.** This pipeline excludes the end-of-read positions the
+  M-bias plots flagged and uses a current Bismark. That drops about 3.3% of calls
+  and raises methylation about 1.7 points, so per-site counts differ from theirs
+  even where the CpG set agrees.
+- **Coverage filtering.** The paper's stated filter matches ours, but it does not
+  say whether a high-coverage guard was applied. Dropping that guard here produced
+  7 DMCs, not 3,863, so it is not sufficient on its own.
+
+None of this weakens the three arguments above. They rest on the measured data --
+the p-value distribution, the coverage, and the lab's own replicate -- rather than
+on which software produced the published list.
 
 ## What this means for the biology
 
@@ -122,8 +138,8 @@ that the data can support, not on individually called cytosines.
 
 ## What to do next
 
-1. Run `analysis/methylkit_dmc.R` to confirm that SLIM versus BH is the whole
-   difference.
+1. Done: `analysis/methylkit_dmc.R` shows methylKit's own defaults return zero,
+   so the version difference or the upstream processing carries the discrepancy.
 2. Move the retrotransposon question to the level this data can carry: average
    methylation per repeat family per mouse, then a test across the ten mice.
    Five numbers against five, as in panel (a), instead of 1.9 million tests.

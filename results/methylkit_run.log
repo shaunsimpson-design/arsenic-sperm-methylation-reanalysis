@@ -1,0 +1,92 @@
+Received list of locations.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+uniting...
+CpGs covered in all ten samples: 1912997
+control 43.757% (sd 0.073)   arsenic 43.514% (sd 0.121)   diff -0.243
+
+	Welch Two Sample t-test
+
+data:  ars and ctl
+t = -3.8517, df = 6.571, p-value = 0.007089
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ -0.39444098 -0.09188089
+sample estimates:
+mean of x mean of y 
+ 43.51387  43.75703 
+
+exact permutation p (one-sided) = 0.0040 over 252 splits
+two groups detected:
+ will calculate methylation difference as the difference of
+treatment (group: 1) - control (group: 0)
+two groups detected:
+ will calculate methylation difference as the difference of
+treatment (group: 1) - control (group: 0)
+R(9863) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9864) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9865) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9866) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9867) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9869) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9870) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9871) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9872) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9873) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9874) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9875) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+two groups detected:
+ will calculate methylation difference as the difference of
+treatment (group: 1) - control (group: 0)
+R(9942) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9943) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9944) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9945) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9946) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9947) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9948) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9949) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9950) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9951) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9952) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+R(9953) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+paper's settings (SLIM, no overdispersion)     hypo       0   hyper       0
+Benjamini-Hochberg instead of SLIM             hypo       0   hyper       0
+Benjamini-Hochberg + overdispersion (MN)       hypo       0   hyper       0
+Warning messages:
+1: In max(i) : no non-missing arguments to max; returning -Inf
+2: In max(i) : no non-missing arguments to max; returning -Inf
+3: In max(i) : no non-missing arguments to max; returning -Inf
+4: In max(i) : no non-missing arguments to max; returning -Inf
+5: In max(i) : no non-missing arguments to max; returning -Inf
+6: In max(i) : no non-missing arguments to max; returning -Inf
+
+wrote results/dmc_counts_by_rule.csv
+R version 4.6.1 (2026-06-24)
+Platform: aarch64-apple-darwin23
+Running under: macOS Golden Gate 27.2.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
