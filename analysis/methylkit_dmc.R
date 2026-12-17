@@ -10,7 +10,7 @@
 # Run from the project root:  Rscript analysis/methylkit_dmc.R
 suppressPackageStartupMessages(library(methylKit))
 
-cores <- max(1, parallel::detectCores() - 2)
+cores <- min(8, max(1, parallel::detectCores() - 2))   # cap forks: the united object is ~0.5 GB and each worker copies
 dir.create("results", showWarnings = FALSE)
 
 runs <- sprintf("SRR117958%02d", 7:16)

@@ -8,3 +8,4 @@ data/
 *.txt.gz
 .snakemake/
 logs/
+results/*.rds
