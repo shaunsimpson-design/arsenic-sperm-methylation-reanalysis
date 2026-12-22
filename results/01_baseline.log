@@ -1,0 +1,112 @@
+methylKit version: 1.38.0 
+R version:         R version 4.6.1 (2026-06-24) 
+
+Samples:
+   sample   group         run
+1      C1 control SRR11795807
+2      C2 control SRR11795808
+3      C3 control SRR11795809
+4      C4 control SRR11795810
+5      C5 control SRR11795811
+6      A1 arsenic SRR11795812
+7      A2 arsenic SRR11795813
+8      A3 arsenic SRR11795814
+9      A4 arsenic SRR11795815
+10     A5 arsenic SRR11795816
+
+Reading coverage files (mincov = 10) ...
+Received list of locations.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+
+CpGs passing >=10x, per sample:
+     C1      C2      C3      C4      C5      A1      A2      A3      A4      A5 
+2493972 2499677 2454524 2326412 2522310 2634733 2535246 2486771 2701251 2456140 
+
+Uniting samples (this is the slow step) ...
+uniting...
+Done.
+
+Saved united object to data/rds/meth_united.rds
+
+=== CpG COUNT (paper: 2,039,237) ===
+  all contigs                :  1,921,094
+  chr1-19, X, Y only         :  1,920,116
+  all contigs except chrM    :  1,921,082
+  ratio (all / paper)        :       0.94
+  A ratio near 1 means no destranding; near 2 means the paper destranded.
+
+=== PER-SAMPLE MEAN CpG METHYLATION (%) ===
+ sample   group mean_all mean_main
+     C1 control   43.740    43.738
+     C2 control   43.793    43.791
+     C3 control   43.784    43.782
+     C4 control   43.921    43.919
+     C5 control   43.866    43.864
+     A1 arsenic   43.594    43.593
+     A2 arsenic   43.373    43.371
+     A3 arsenic   43.682    43.680
+     A4 arsenic   43.578    43.576
+     A5 arsenic   43.654    43.652
+
+=== GROUP MEANS (mean of per-sample means, +/- SEM across 5 mice) ===
+--- all contigs ---
+  control : 43.82 +/- 0.03 %   (paper: 42.13 +/- 0.04)
+  arsenic : 43.58 +/- 0.05 %   (paper: 41.90 +/- 0.06)
+  difference (arsenic - control): -0.245 points
+  Student t-test p = 0.0070
+
+--- chr1-19, X, Y only ---
+  control : 43.82 +/- 0.03 %   (paper: 42.13 +/- 0.04)
+  arsenic : 43.57 +/- 0.05 %   (paper: 41.90 +/- 0.06)
+  difference (arsenic - control): -0.244 points
+  Student t-test p = 0.0070
+
+=== PER-CHROMOSOME (main chromosomes; full table written to results/) ===
+   chr ctl_mean ars_mean  n_CpG   diff
+  chr1    44.88    44.61 114321 -0.267
+  chr2    41.43    41.25 145626 -0.184
+  chr3    42.65    42.35  88948 -0.305
+  chr4    47.43    47.20 135362 -0.231
+  chr5    45.34    45.08 142042 -0.266
+  chr6    45.18    44.91  92471 -0.267
+  chr7    40.67    40.41 125681 -0.260
+  chr8    44.71    44.48 115368 -0.228
+  chr9    43.81    43.62 102484 -0.190
+ chr10    44.26    43.96 101835 -0.303
+ chr11    40.74    40.62 140965 -0.126
+ chr12    44.06    43.84  79164 -0.223
+ chr13    43.03    42.75  78316 -0.274
+ chr14    43.55    43.26  70343 -0.294
+ chr15    45.23    45.04  84943 -0.192
+ chr16    44.68    44.38  58658 -0.297
+ chr17    43.65    43.45  89471 -0.205
+ chr18    44.88    44.60  60104 -0.273
+ chr19    39.80    39.61  60939 -0.194
+  chrX    51.16    50.56  30183 -0.597
+  chrY    60.18    58.19   2892 -1.994
+  chrM     2.82     3.05     12  0.233
+
+Wrote:
+  results/cpg_counts.csv
+  results/per_sample_methylation.csv
+  results/per_chromosome_methylation.csv
+  data/rds/meth_united.rds  (input for the DMC step)
