@@ -223,6 +223,7 @@ What does not survive is the identification of specific cytosines as differentia
 | Bismark | 3.1.0 (Rust) |
 | Bowtie2 | via bioconda |
 | Trim Galore | via bioconda |
+| R | 4.6.1 |
 | methylKit | 1.38.0 |
 | Snakemake | 9.27.0 |
 | Reference genome | mm10 (UCSC) |
