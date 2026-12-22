@@ -1,0 +1,97 @@
+methylKit version: 1.38.0 
+
+Reading paper-style coverage files (mincov = 10) ...
+Received list of locations.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uniting ...
+uniting...
+
+=== CpG COUNT ===
+  paper-style processing :  2,135,275   (paper reported: 2,039,237)
+  our processing         :  1,921,094
+  ratio paper-style/paper:      1.047
+
+=== COVERAGE, per sample ===
+            25% 50% 75% 95% 99%
+paper-style  27  46  72 106 134
+ours         22  30  40  56  70
+
+  CpGs present in both: 1,921,094
+  Coverage ratio (paper-style / ours) at matched sites:
+   5%   25%   50%   75%   95% 
+1.000 1.004 1.995 2.000 2.005 
+  median inflation factor: 1.99x
+
+=== GROUP MEANS, paper-style processing ===
+ sample   group mean_pct
+     C1 control   41.719
+     C2 control   41.766
+     C3 control   41.759
+     C4 control   41.890
+     C5 control   41.843
+     A1 arsenic   41.574
+     A2 arsenic   41.362
+     A3 arsenic   41.660
+     A4 arsenic   41.559
+     A5 arsenic   41.630
+
+  control : 41.80 +/- 0.03 %   (paper: 42.13 +/- 0.04)
+  arsenic : 41.56 +/- 0.05 %   (paper: 41.90 +/- 0.06)
+  difference: -0.238 points      (paper: -0.23)
+  t-test p = 0.0065
+
+=== Paper-style data, paper's method, no ceiling ===
+two groups detected:
+ will calculate methylation difference as the difference of
+treatment (group: 1) - control (group: 0)
+  elapsed: 3.6 min
+  sites tested    : 2,135,275
+  |diff| >= 10    : 34,491
+  q <= 0.01       : 11,155
+  hypoDMC : 3,332   (paper: 2,958)
+  hyperDMC: 1,023   (paper:   905)
+
+Applying a 1000x ceiling to the paper-style data ...
+uniting...
+=== Paper-style data, 1000x ceiling ===
+two groups detected:
+ will calculate methylation difference as the difference of
+treatment (group: 1) - control (group: 0)
+  elapsed: 3.8 min
+  sites tested    : 2,134,511
+  |diff| >= 10    : 34,491
+  q <= 0.01       : 11,050
+  hypoDMC : 3,322   (paper: 2,958)
+  hyperDMC: 1,020   (paper:   905)
+
+=== FINAL COMPARISON ===
+                  extraction ceiling hypoDMC hyperDMC
+   ours (overlaps collapsed)    none       7        1
+   ours (overlaps collapsed)   1000x       0        0
+ paper-style (overlaps kept)    none    3332     1023
+ paper-style (overlaps kept)   1000x    3322     1020
+
+  paper: 2,958 hypo / 905 hyper
+  Same alignments throughout. Every difference above is extraction.
+
+Wrote results/paperstyle_comparison.csv
+Wrote results/paperstyle_group_means.csv

@@ -1,0 +1,5 @@
+"extraction","ceiling","hypoDMC","hyperDMC"
+"ours (overlaps collapsed)","none",7,1
+"ours (overlaps collapsed)","1000x",0,0
+"paper-style (overlaps kept)","none",3332,1023
+"paper-style (overlaps kept)","1000x",3322,1020

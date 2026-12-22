@@ -1,0 +1,3 @@
+"model","hypoDMC","hyperDMC","paper_hypo","paper_hyper"
+"A: defaults (paper method)",7,1,2958,905
+"B: overdispersion MN",0,0,2958,905

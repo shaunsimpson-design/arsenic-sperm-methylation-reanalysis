@@ -1,0 +1,64 @@
+Sites tested: 1,921,094 
+
+=== FILTER DECOMPOSITION ===
+  |meth.diff| >= 10%        :     28,216  (1.469% of sites)
+  raw p <= 0.01             :     35,413  (1.843%)
+  q <= 0.01                 :         22  (0.001%)
+  BOTH (= DMCs)             :          8
+
+  Of the sites with >=10%% difference, how significant are they?
+    median q = 0.542 ; min q = 0.00158
+    q <= 0.01  : 8
+    q <= 0.05  : 54
+    q <= 0.1   : 170
+    q <= 0.5   : 10,464
+
+=== METHYLATION DIFFERENCE (arsenic - control, percentage points) ===
+   0.1%      1%     25%     50%     75%     99%   99.9% 
+-16.988 -10.106  -1.111   0.000   0.849   7.784  13.948 
+  mean = -0.2444   sd = 2.885
+  sites <= -10 : 19,808   sites >= +10 : 8,408
+
+=== COVERAGE ===
+  Per-sample coverage, quantiles:
+ 5% 25% 50% 75% 95% 99% 
+ 14  22  30  40  56  70 
+
+  Total across all 10 samples, per site:
+ 5% 25% 50% 75% 95% 99% 
+168 231 308 394 516 619 
+
+  Median per-sample coverage: 30x
+  Reaching q<=0.01 on a 10-point difference across ~1.9M tests needs
+  roughly 270x per sample. Sites at or above that:
+    all 10 samples >= 270x : 880 (0.0458%)
+    all 10 samples >= 100x : 2,826 (0.1471%)
+
+=== MOST SIGNIFICANT SITE - manual check of methylKit's test ===
+  chr2:98,666,393   meth.diff = -1.26   p = 1.15e-93   q = 2.01e-87
+ sample   group  numCs coverage  pct
+     C1 control 112496   258082 43.6
+     C2 control 112926   257091 43.9
+     C3 control 101496   233671 43.4
+     C4 control  98465   223958 44.0
+     C5 control 115584   265934 43.5
+     A1 arsenic 131210   307512 42.7
+     A2 arsenic 111613   265232 42.1
+     A3 arsenic 106305   249447 42.6
+     A4 arsenic 131769   312813 42.1
+     A5 arsenic 107895   253181 42.6
+
+  methylKit p : 1.146e-93
+  manual GLM p: 1.146e-93   (binomial, no overdispersion)
+  residual deviance / df = 8.08  (>>1 means overdispersed:
+     mice vary more than read-sampling noise alone predicts)
+
+=== COVERAGE SENSITIVITY at this site ===
+  Same methylation proportions, coverage multiplied:
+    1x coverage -> p = 1.15e-93
+    2x coverage -> p = 2.4e-185
+    4x coverage -> p = 0
+
+  This is the mechanism: counting the same molecule twice (overlapping
+  mates) or summing both strands (destranding) multiplies coverage
+  without adding independent observations, and p falls accordingly.

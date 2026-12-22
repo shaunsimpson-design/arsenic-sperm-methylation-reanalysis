@@ -1,0 +1,78 @@
+methylKit version: 1.38.0 
+
+Loaded united object: 1921094 CpGs, 10 samples
+Sample order : C1, C2, C3, C4, C5, A1, A2, A3, A4, A5 
+Treatment    : 0, 0, 0, 0, 0, 1, 1, 1, 1, 1 
+  (0 = control, 1 = arsenic; meth.diff is arsenic minus control,
+   so negative = hypomethylated in arsenic = hypoDMC)
+
+=== A. methylKit defaults (paper's method) ===
+Running calculateDiffMeth(overdispersion = "none") ...
+two groups detected:
+ will calculate methylation difference as the difference of
+treatment (group: 1) - control (group: 0)
+  elapsed: 3.2 minutes
+  hypoDMCs  :      7   (paper: 2,958)
+  hyperDMCs :      1   (paper:   905)
+  hypo:hyper:   7.00   (paper:  3.27)
+
+=== B. Overdispersion-corrected (robustness test) ===
+Running calculateDiffMeth(overdispersion = "MN") ...
+two groups detected:
+ will calculate methylation difference as the difference of
+treatment (group: 1) - control (group: 0)
+  elapsed: 3.8 minutes
+  hypoDMCs  :      0   (paper: 2,958)
+  hyperDMCs :      0   (paper:   905)
+  hypo:hyper:     NA   (paper:  3.27)
+
+Warning messages:
+1: In max(i) : no non-missing arguments to max; returning -Inf
+2: In max(i) : no non-missing arguments to max; returning -Inf
+=== ROBUSTNESS TEST RESULT ===
+  hypoDMCs  7 -> 0  (0.0% retained)
+  hyperDMCs 1 -> 0  (0.0% retained)
+  hypoDMCs in both models : 0
+  hyperDMCs in both models: 0
+
+=== PER-CHROMOSOME DMCs, model A (paper Fig 1c/1d) ===
+   chr  n_CpG n_hypo n_hyper pct_hypo pct_hyper
+  chr1 114321      0       0   0.0000    0.0000
+  chr2 145626      1       0   0.0007    0.0000
+  chr3  88948      0       0   0.0000    0.0000
+  chr4 135362      0       0   0.0000    0.0000
+  chr5 142042      0       0   0.0000    0.0000
+  chr6  92471      0       0   0.0000    0.0000
+  chr7 125681      0       0   0.0000    0.0000
+  chr8 115368      0       0   0.0000    0.0000
+  chr9 102484      1       0   0.0010    0.0000
+ chr10 101835      3       0   0.0029    0.0000
+ chr11 140965      1       0   0.0007    0.0000
+ chr12  79164      0       0   0.0000    0.0000
+ chr13  78316      0       0   0.0000    0.0000
+ chr14  70343      0       1   0.0000    0.0014
+ chr15  84943      0       0   0.0000    0.0000
+ chr16  58658      0       0   0.0000    0.0000
+ chr17  89471      0       0   0.0000    0.0000
+ chr18  60104      1       0   0.0017    0.0000
+ chr19  60939      0       0   0.0000    0.0000
+  chrX  30183      0       0   0.0000    0.0000
+  chrY   2892      0       0   0.0000    0.0000
+  chrM     12      0       0   0.0000    0.0000
+
+Chromosomes with the highest % hypoDMCs (paper: chrY first, chrX second):
+   chr  n_CpG n_hypo n_hyper pct_hypo pct_hyper
+ chr10 101835      3       0   0.0029         0
+ chr18  60104      1       0   0.0017         0
+  chr9 102484      1       0   0.0010         0
+ chr11 140965      1       0   0.0007         0
+  chr2 145626      1       0   0.0007         0
+
+Wrote:
+  results/dmc_counts.csv
+  results/dmc_per_chromosome.csv
+  results/hypoDMC_default.bed       (for HOMER annotation)
+  results/hyperDMC_default.bed
+  results/hypoDMC_overdispersion.bed
+  results/hyperDMC_overdispersion.bed
+  data/rds/diffmeth_*.rds

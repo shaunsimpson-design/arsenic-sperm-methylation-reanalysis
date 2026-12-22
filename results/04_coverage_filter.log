@@ -1,0 +1,127 @@
+methylKit version: 1.38.0 
+
+=== COVERAGE TAIL (unfiltered) ===
+    50%     99%   99.9%  99.99% 99.999%    100% 
+     30      70     163    2682    5662  312813 
+
+=== THE 22 SITES WITH q <= 0.01 (unfiltered) ===
+                       site meth.diff   qvalue med_cov passes10
+           chr2: 98,666,393     -1.26 2.01e-87  257586    FALSE
+           chr2: 98,666,394     -1.17 5.98e-43  151186    FALSE
+           chr2: 98,666,504     -0.67 1.80e-13  151125    FALSE
+           chr2: 98,662,677     -0.89 1.58e-03   38446    FALSE
+           chr2: 98,666,272     -1.18 1.06e-03   22290    FALSE
+          chr11:  3,193,597      3.63 7.69e-03    1440    FALSE
+          chr11:  3,193,628      4.54 1.04e-03    1434    FALSE
+ chrUn_JH584304:     34,143      6.51 4.18e-07    1170    FALSE
+ chrUn_JH584304:     34,256      4.70 3.62e-03    1170    FALSE
+          chr11:  3,127,214     -4.35 2.44e-03    1011    FALSE
+ chrUn_JH584304:     34,314      6.19 8.46e-05    1010    FALSE
+           chr5: 14,991,068     -6.37 7.71e-05     892    FALSE
+ chrUn_JH584304:     48,829     -8.59 3.64e-03     406    FALSE
+ chrUn_JH584304:     48,878     -8.86 5.46e-03     307    FALSE
+          chr10: 25,664,120    -13.12 7.38e-03     147     TRUE
+          chr14: 37,893,260     22.93 8.04e-03      58     TRUE
+          chr18: 47,704,462    -21.97 4.16e-03      58     TRUE
+           chr9: 50,422,004    -22.59 5.46e-03      54     TRUE
+          chr10:115,195,907    -21.75 9.84e-03      50     TRUE
+          chr10:115,195,911    -23.29 8.04e-03      50     TRUE
+           chr2:170,508,682    -22.36 1.58e-03      34     TRUE
+          chr11: 70,617,606    -36.73 7.23e-03      22     TRUE
+
+  median coverage of these sites : 951
+  genome-wide median coverage    : 30
+
+=== OVERDISPERSION, 5000 random sites ===
+  (residual deviance / df from a binomial GLM; 1 = binomial noise only)
+  5%  25%  50%  75%  95%  99% 
+0.00 0.42 0.88 1.36 2.16 2.90 
+  mean = 0.94 ; sites with dispersion > 2 : 7.5%
+  Model A assumes this value is 1 everywhere.
+
+Re-reading coverage files ...
+Received list of locations.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Applying coverage ceiling at the 99.9th percentile ...
+
+Sites per sample, before -> after ceiling:
+ sample  before   after removed   pct
+     C1 2493972 2491457    2515 0.101
+     C2 2499677 2497161    2516 0.101
+     C3 2454524 2452046    2478 0.101
+     C4 2326412 2324061    2351 0.101
+     C5 2522310 2519757    2553 0.101
+     A1 2634733 2632081    2652 0.101
+     A2 2535246 2532693    2553 0.101
+     A3 2486771 2484231    2540 0.102
+     A4 2701251 2698527    2724 0.101
+     A5 2456140 2453661    2479 0.101
+
+Uniting ...
+uniting...
+CpGs after ceiling : 1,917,732  (unfiltered: 1,921,094)
+
+=== A. defaults, coverage-filtered ===
+two groups detected:
+ will calculate methylation difference as the difference of
+treatment (group: 1) - control (group: 0)
+  elapsed: 3 min
+  sites with |diff| >= 10 : 28,214
+  sites with q <= 0.01    : 0
+  hypoDMCs  :      0   (paper: 2,958)
+  hyperDMCs :      0   (paper:   905)
+
+Warning messages:
+1: In max(i) : no non-missing arguments to max; returning -Inf
+2: In max(i) : no non-missing arguments to max; returning -Inf
+=== B. overdispersion MN, coverage-filtered ===
+two groups detected:
+ will calculate methylation difference as the difference of
+treatment (group: 1) - control (group: 0)
+  elapsed: 3.1 min
+  sites with |diff| >= 10 : 28,214
+  sites with q <= 0.01    : 0
+  hypoDMCs  :      0   (paper: 2,958)
+  hyperDMCs :      0   (paper:   905)
+
+Warning messages:
+1: In max(i) : no non-missing arguments to max; returning -Inf
+2: In max(i) : no non-missing arguments to max; returning -Inf
+=== SUMMARY: DMC COUNTS ACROSS ALL FOUR RUNS ===
+Warning message:
+In max(i) : no non-missing arguments to max; returning -Inf
+Warning message:
+In max(i) : no non-missing arguments to max; returning -Inf
+ coverage_ceiling             model hypoDMC hyperDMC
+             none          defaults       7        1
+             none overdispersion MN       0        0
+            99.9%          defaults       0        0
+            99.9% overdispersion MN       0        0
+
+  paper: 2,958 hypo / 905 hyper
+
+Wrote:
+  results/dmc_counts_all_runs.csv
+  results/unfiltered_significant_sites.csv
+  results/overdispersion_sample.csv
+  data/rds/meth_united_covfilt.rds
+  data/rds/diffmeth_*_covfilt.rds
