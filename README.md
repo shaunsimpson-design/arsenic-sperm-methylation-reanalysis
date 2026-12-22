@@ -8,17 +8,21 @@ Raw data: [GSE150650](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE1506
 
 ## Summary
 
-Two findings, both from the same alignments:
+Four findings, from one set of alignments.
 
 **1. The global effect replicates.** Gestational arsenic exposure lowers average sperm CpG methylation in F1 males by **−0.245 percentage points** (t-test p = 0.0070), against the published −0.23. The five control mice are completely separated from the five arsenic mice. This holds regardless of processing choices.
 
-**2. The site-level findings do not survive honest read counting.** The published 2,958 hypo- and 905 hyper-methylated cytosines (DMCs) are reproduced here (3,332 / 1,023) **only when overlapping paired-end mate calls are counted twice**. With each DNA molecule counted once, the same alignments and the same statistics yield **7 hypoDMCs and 1 hyperDMC**, falling to **zero** under any coverage ceiling tested.
+**2. The site-level DMC counts do not survive honest read counting.** The published 2,958 hypo- and 905 hyper-methylated cytosines are reproduced here (3,332 / 1,023) **only when overlapping paired-end mate calls are counted twice**. With each DNA molecule counted once, the same alignments and the same statistics yield **7 hypoDMCs and 1 hyperDMC**, falling to **zero** under any coverage ceiling tested. Measured coverage inflation from double-counting is **1.99× at the median**, distributed bimodally — each CpG either untouched or counted exactly twice.
 
-The measured coverage inflation from double-counting is **1.99× at the median**, distributed bimodally: each CpG is either untouched (1.00×) or counted exactly twice (2.00×), depending on whether it falls inside the mate overlap.
+**3. The retrotransposon localization is real and independent of that artifact.** Large methylation differences concentrate in LINE and LTR elements at **3–4× background**, unchanged by read counting (LINE OR 3.68 under honest counting against 3.48 paper-style). It is specific to those classes — SINEs sit flat at OR 0.98 — and is not explained by coverage or mappability.
+
+**4. But it is not hypomethylation-specific.** Hypermethylated sites are enriched in the same families at 85–100% of the magnitude (LTR: hyper OR 3.24 against hypo 3.16). The young active families do carry a genuine hypomethylation excess — IAPE is 75.0% hypo against a 70.2% genome-wide baseline — but that is a **1.2× directional effect on top of a 4× non-directional one**.
+
+The paper's biology is directionally correct and its localization claim holds. What shrinks under scrutiny is the magnitude of the directional component, and the identification of specific cytosines as significant.
 
 ---
 
-## Why this matters
+## Why read counting matters here
 
 Read 1 and Read 2 sequence the same DNA fragment from opposite ends. Where they overlap, a CpG is observed twice from a single molecule. Counting both observations doubles apparent coverage without adding independent information.
 
@@ -103,6 +107,74 @@ These are two distinct artifacts. Local pileup at a few collapsed loci produces 
 
 Sampling 5,000 random sites, the residual-deviance-to-df ratio of a binomial GLM has median **0.88** (mean 0.94); 7.5% of sites exceed 2. Between-animal variability is close to what binomial read sampling predicts, so the paper's choice not to apply overdispersion correction is defensible at typical sites. Overdispersion is not the explanation for the discrepancy.
 
+### Repeat annotation
+
+Four site sets were annotated against the mm10 RepeatMasker track, each against its own CpG background. Sets 1 and 2 differ only by the significance filter; sets 2 and 3 differ only by read counting; set 4 is the direction control.
+
+**Repeat class (odds ratio against matched background):**
+
+| Class | background | 1. paper-style DMC | 2. paper-style ≥10% | 3. honest ≥10% | 4. honest hyper |
+|---|---|---|---|---|---|
+| LINE | 8.3% | 4.06 | 3.48 | 3.68 | 2.95 |
+| LTR | 6.6% | 2.73 | 3.25 | 3.16 | **3.24** |
+| SINE | 4.3% | 0.65 | 0.98 | 0.98 | 1.14 |
+| DNA | 0.4% | 0.53 | 1.09 | 1.10 | 0.98 |
+| Simple repeat | 1.1% | 0.40 | 0.29 | 0.28 | 0.16 |
+
+**Named subfamilies:**
+
+| Family | background | 1. paper-style DMC | 2. paper-style ≥10% | 3. honest ≥10% | 4. honest hyper |
+|---|---|---|---|---|---|
+| L1Md_A | 1.64% | 4.32 | 3.38 | 3.45 | 2.96 |
+| L1Md_F | 3.59% | 3.78 | 3.44 | 3.84 | 3.08 |
+| L1Md_T | 1.61% | 3.18 | 2.75 | 2.78 | 2.57 |
+| IAPE | 0.78% | 4.50 | 5.48 | 5.19 | 4.03 |
+
+Three things follow.
+
+**Significance contributes little.** Set 1 against set 2 changes the enrichment only marginally, and for IAPE it rises when the q-filter is dropped (4.50 → 5.48). The pattern is a property of large methylation differences, not of which ones cleared FDR.
+
+**Read counting contributes nothing.** Set 2 against set 3 is near-identical across all four families and all repeat classes. Unlike the DMC counts, the localization result is untouched by the overlap artifact.
+
+**Direction contributes less than the paper implies.** Set 4 — sites moving opposite to the paper's claim — is enriched in the same families at 85–100% of the magnitude, with p down to 10⁻²⁹⁶. For the LTR class as a whole the enrichment is non-directional outright (3.16 hypo, 3.24 hyper).
+
+### Decomposing the directional effect
+
+Across all 28,216 large-difference sites, 70.2% are hypomethylated in arsenic, reflecting the global effect. By region:
+
+| Region | % of large differences hypomethylated |
+|---|---|
+| IAPE | 75.0% |
+| L1Md_F | 74.2% |
+| LINE (all) | 73.6% |
+| L1Md_A | 73.1% |
+| L1Md_T | 71.8% |
+| **genome-wide** | **70.2%** |
+| LTR (all) | 69.8% |
+| outside repeats | 69.0% |
+| SINE | 67.1% |
+
+All four named families sit above the genome-wide baseline, in the direction the paper claims, and for IAPE the excess is roughly 3.6 standard errors. The effect is real. It is a 1.6 to 4.8 percentage-point excess on a 70% baseline, not a four-fold enrichment.
+
+That IAPE ranks highest is consistent with established biology rather than with arsenic targeting it: IAP elements are the canonical mouse metastable epialleles, the family underlying agouti viable yellow, and among the most methylation-variable sequences in the genome.
+
+### Coverage control
+
+If CpGs inside repeats carried lower coverage, their differences would be larger by sampling noise alone, producing exactly this bidirectional enrichment.
+
+| Class | CpGs | q25 | median | q75 |
+|---|---|---|---|---|
+| LINE | 160,174 | 257 | 367 | 457 |
+| LTR | 127,074 | 225 | 310 | 409 |
+| SINE | 82,175 | 227 | 308 | 407 |
+| outside repeats | 1,492,326 | 230 | 305 | 387 |
+
+(Summed across all 10 samples.)
+
+LINE CpGs carry 20% *more* coverage than non-repeat CpGs, not less — higher coverage means lower sampling variance, so LINEs are enriched among large-difference sites despite being measured more precisely than average. The artifact would have had to work in the opposite direction.
+
+The decisive comparison is SINE against LTR: median coverage 308 and 310, matched to within 1%, with enrichment 0.98 and 3.16. Same coverage, same class of repetitiveness, three-fold different result. Coverage and mappability are excluded by direct matching rather than by inference.
+
 ---
 
 ## Pipeline
@@ -168,15 +240,17 @@ gunzip mm10.fa.gz && bismark_genome_preparation .
 snakemake --cores 14
 
 # analysis
-Rscript 01_baseline.R          # CpG count, group means
-Rscript 02_dmc.R               # DMC calling, two statistical models
-Rscript 03_diagnose.R          # filter decomposition, GLM verification
-Rscript 04_coverage_filter.R   # coverage ceiling, overdispersion distribution
-Rscript 05_ceiling_sweep.R     # ceiling sensitivity
-Rscript 06_paperstyle.R        # the decisive comparison
+Rscript 01_baseline.R            # CpG count, group means
+Rscript 02_dmc.R                 # DMC calling, two statistical models
+Rscript 03_diagnose.R            # filter decomposition, GLM verification
+Rscript 04_coverage_filter.R     # coverage ceiling, overdispersion distribution
+Rscript 05_ceiling_sweep.R       # ceiling sensitivity
+Rscript 06_paperstyle.R          # the decisive read-counting comparison
+Rscript 07_annotate.R            # repeat class and subfamily enrichment
+Rscript 08_coverage_by_repeat.R  # coverage control for the enrichment
 ```
 
-Paper-style extraction, for `06_paperstyle.R`:
+Paper-style extraction, required before `06_paperstyle.R`:
 
 ```bash
 mkdir -p data/methylation_paperstyle
@@ -188,6 +262,8 @@ for bam in data/aligned/*_pe.bam; do
 done
 ```
 
+`07_annotate.R` downloads the mm10 RepeatMasker table on first run (~150 MB).
+
 Raw sequencing data, alignments and genome indices are not in this repository; everything is regenerable from the SRA accessions in `samples.csv`.
 
 ---
@@ -198,13 +274,15 @@ Raw sequencing data, alignments and genome indices are not in this repository; e
 
 **A 13% residual in DMC counts is unexplained.** Paper-style processing gives 3,332/1,023 against 2,958/905. Candidate sources: methylKit 0.9.4 versus 1.38.0, the 4.7% larger CpG set recovered here, and six years of Bismark and Trim Galore changes.
 
-**The retrotransposon claim has not been tested.** The paper's central biological finding is that hypoDMCs concentrate in L1MdA promoters and IAPE 5′LTRs. Whether that enrichment is a property of the significant sites or of large methylation differences generally — which are abundant here and unaffected by any processing choice — requires RepeatMasker annotation and is not addressed.
+**Each CpG is assigned to one repeat.** `findOverlaps(select = "first")` resolves nested and overlapping annotations arbitrarily. Nesting is common — a SINE inside an L1 3′ region, an internal element inside its own LTR — so subfamily-level assignments carry some misattribution. Class-level results are robust to this; the L1Md_A against L1Md_F distinction is less so.
 
-**Mappability is not controlled.** 14.4% of read pairs align ambiguously and are discarded. Young, near-identical repeat families such as L1MdA and IAPE are exactly where this loss concentrates, which could bias any repeat-level analysis independently of the issues above.
+**Mappability is controlled at class level but not within families.** The SINE comparison excludes mappability as an explanation for LINE and LTR enrichment, since SINEs are equally repetitive, equally covered, and show none. But 14.4% of read pairs still align ambiguously and are discarded, and that loss concentrates in the youngest, most identical copies. Within a family, the elements actually measured are therefore biased toward the more diverged copies — which affects statements about *which* L1Md subfamily is most affected more than it affects the enrichment itself.
 
 **The independent replicate has not been analyzed.** [GSE150500](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE150500) is a second experiment from the same laboratory. The authors' 2025 follow-up reported 21 hypoDMCs in common between the two experiments, out of 2,837 and 1,503 respectively, and zero hyperDMCs in common. If both sets are overlap-inflated, near-zero overlap is the expected outcome.
 
 **M-bias exclusions were derived from one control sample** and verified on one arsenic sample, not all ten.
+
+**The directional excess was not tested formally.** The 75.0% against 70.2% hypo fraction in IAPE is reported with an approximate standard error, not a model accounting for the correlation between neighbouring CpGs within the same element.
 
 ---
 
@@ -212,7 +290,9 @@ Raw sequencing data, alignments and genome indices are not in this repository; e
 
 The arsenic effect on global sperm methylation is reproduced here and is not in question. Nothing in this analysis bears on whether gestational arsenic exposure affects the offspring sperm methylome — the evidence that it does survives every processing choice tested.
 
-What does not survive is the identification of specific cytosines as differentially methylated.
+Nor does it dispute that methylation differences concentrate in retrotransposons. That result replicates, is specific to LINE and LTR classes, and withstands the coverage and mappability controls applied here.
+
+What does not survive is the identification of specific cytosines as statistically significant, and the implication that the retrotransposon enrichment is a hypomethylation phenomenon rather than a bidirectional one with a modest hypomethylation tilt.
 
 ---
 
@@ -225,8 +305,10 @@ What does not survive is the identification of specific cytosines as differentia
 | Trim Galore | via bioconda |
 | R | 4.6.1 |
 | methylKit | 1.38.0 |
+| GenomicRanges | via Bioconductor |
 | Snakemake | 9.27.0 |
 | Reference genome | mm10 (UCSC) |
+| Repeat annotation | UCSC RepeatMasker, mm10 |
 
 Exact package versions: `environment.lock.yml`. Platform: macOS, Apple Silicon.
 
