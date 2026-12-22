@@ -1,0 +1,94 @@
+Reading RepeatMasker table ...
+  5,333,739 repeat records in 0.1 min
+  repeat classes:
+
+          SINE  Simple_repeat           LINE            LTR Low_complexity 
+       1600329        1060618        1015000        1007570         391913 
+           DNA      Satellite          Other 
+        167798          38373          19450 
+
+Site set sizes:
+  1. paper-style hypoDMC (q<=.01 & >=10%)    3,332
+  2. paper-style hypo >=10% (no q filter)    23,650
+  3. our hypo >=10% (no q filter)            19,808
+  4. our hyper >=10% (direction control)     8,408
+
+=== 1. paper-style hypoDMC (q<=.01 & >=10%) ===
+         class n_fg pct_fg pct_bg odds_ratio         p
+          LINE  914  27.43   8.52       4.06 6.71e-223
+           LTR  522  15.67   6.36       2.73  1.53e-78
+          SINE   89   2.67   4.04       0.65  2.75e-05
+           DNA    6   0.18   0.34       0.53  1.34e-01
+ Simple_repeat   17   0.51   1.27       0.40  1.72e-05
+          none 1768  53.06  77.66       0.33 8.58e-214
+
+=== 2. paper-style hypo >=10% (no q filter) ===
+         class  n_fg pct_fg pct_bg odds_ratio        p
+          LINE  5784  24.46   8.52       3.48 0.00e+00
+           LTR  4282  18.11   6.36       3.25 0.00e+00
+          SINE   933   3.95   4.04       0.98 4.65e-01
+           DNA    88   0.37   0.34       1.09 4.33e-01
+ Simple_repeat    87   0.37   1.27       0.29 3.29e-47
+          none 12292  51.97  77.66       0.31 0.00e+00
+
+=== 3. our hypo >=10% (no q filter) ===
+         class  n_fg pct_fg pct_bg odds_ratio        p
+          LINE  4970  25.09   8.34       3.68 0.00e+00
+           LTR  3622  18.29   6.61       3.16 0.00e+00
+          SINE   829   4.19   4.28       0.98 5.37e-01
+           DNA    79   0.40   0.36       1.10 4.06e-01
+ Simple_repeat    62   0.31   1.12       0.28 6.55e-37
+          none 10115  51.07  77.68       0.30 0.00e+00
+
+=== 4. our hyper >=10% (direction control) ===
+         class n_fg pct_fg pct_bg odds_ratio         p
+          LINE 1781  21.18   8.34       2.95 1.92e-287
+           LTR 1568  18.65   6.61       3.24 1.16e-296
+          SINE  406   4.83   4.28       1.14  1.40e-02
+           DNA   30   0.36   0.36       0.98  1.00e+00
+ Simple_repeat   15   0.18   1.12       0.16  5.54e-24
+          none 4541  54.01  77.68       0.34  0.00e+00
+
+=== L1MdA AND IAPE (the paper's specific claims) ===
+                                     set family n_fg pct_fg pct_bg odds_ratio
+ 1. paper-style hypoDMC (q<=.01 & >=10%) L1Md_A  224  6.723  1.642       4.32
+ 1. paper-style hypoDMC (q<=.01 & >=10%) L1Md_F  411 12.335  3.586       3.78
+ 1. paper-style hypoDMC (q<=.01 & >=10%) L1Md_T  165  4.952  1.611       3.18
+ 1. paper-style hypoDMC (q<=.01 & >=10%)   IAPE  114  3.421  0.781       4.50
+ 2. paper-style hypo >=10% (no q filter) L1Md_A 1264  5.345  1.642       3.38
+ 2. paper-style hypo >=10% (no q filter) L1Md_F 2685 11.353  3.586       3.44
+ 2. paper-style hypo >=10% (no q filter) L1Md_T 1018  4.304  1.611       2.75
+ 2. paper-style hypo >=10% (no q filter)   IAPE  978  4.135  0.781       5.48
+         3. our hypo >=10% (no q filter) L1Md_A 1101  5.558  1.678       3.45
+         3. our hypo >=10% (no q filter) L1Md_F 2339 11.808  3.373       3.84
+         3. our hypo >=10% (no q filter) L1Md_T  826  4.170  1.540       2.78
+         3. our hypo >=10% (no q filter)   IAPE  787  3.973  0.791       5.19
+  4. our hyper >=10% (direction control) L1Md_A  405  4.817  1.678       2.96
+  4. our hyper >=10% (direction control) L1Md_F  815  9.693  3.373       3.08
+  4. our hyper >=10% (direction control) L1Md_T  325  3.865  1.540       2.57
+  4. our hyper >=10% (direction control)   IAPE  262  3.116  0.791       4.03
+         p
+  1.65e-67
+ 7.19e-102
+  6.29e-35
+  2.30e-37
+ 1.77e-272
+  0.00e+00
+ 1.80e-161
+  0.00e+00
+ 5.48e-244
+  0.00e+00
+ 1.35e-134
+ 4.12e-279
+  1.89e-74
+ 5.11e-152
+  7.08e-48
+  1.00e-73
+
+  Compare set 1 against set 2: does requiring significance change
+  the enrichment, or is it already present from effect size alone?
+  Compare set 2 against set 3: does the pattern survive honest
+  read counting? Set 4 is the direction control.
+
+Wrote results/repeat_class_enrichment.csv
+Wrote results/repeat_family_enrichment.csv

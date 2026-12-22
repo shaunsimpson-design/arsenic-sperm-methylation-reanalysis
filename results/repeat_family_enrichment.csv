@@ -1,0 +1,17 @@
+"set","family","n_fg","pct_fg","pct_bg","odds_ratio","p"
+"1. paper-style hypoDMC (q<=.01 & >=10%)","L1Md_A",224,6.723,1.642,4.32,1.65e-67
+"1. paper-style hypoDMC (q<=.01 & >=10%)","L1Md_F",411,12.335,3.586,3.78,7.19e-102
+"1. paper-style hypoDMC (q<=.01 & >=10%)","L1Md_T",165,4.952,1.611,3.18,6.29e-35
+"1. paper-style hypoDMC (q<=.01 & >=10%)","IAPE",114,3.421,0.781,4.5,2.3e-37
+"2. paper-style hypo >=10% (no q filter)","L1Md_A",1264,5.345,1.642,3.38,1.77e-272
+"2. paper-style hypo >=10% (no q filter)","L1Md_F",2685,11.353,3.586,3.44,0
+"2. paper-style hypo >=10% (no q filter)","L1Md_T",1018,4.304,1.611,2.75,1.8e-161
+"2. paper-style hypo >=10% (no q filter)","IAPE",978,4.135,0.781,5.48,0
+"3. our hypo >=10% (no q filter)","L1Md_A",1101,5.558,1.678,3.45,5.48e-244
+"3. our hypo >=10% (no q filter)","L1Md_F",2339,11.808,3.373,3.84,0
+"3. our hypo >=10% (no q filter)","L1Md_T",826,4.17,1.54,2.78,1.35e-134
+"3. our hypo >=10% (no q filter)","IAPE",787,3.973,0.791,5.19,4.12e-279
+"4. our hyper >=10% (direction control)","L1Md_A",405,4.817,1.678,2.96,1.89e-74
+"4. our hyper >=10% (direction control)","L1Md_F",815,9.693,3.373,3.08,5.11e-152
+"4. our hyper >=10% (direction control)","L1Md_T",325,3.865,1.54,2.57,7.08e-48
+"4. our hyper >=10% (direction control)","IAPE",262,3.116,0.791,4.03,1e-73
