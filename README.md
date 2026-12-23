@@ -239,6 +239,9 @@ gunzip mm10.fa.gz && bismark_genome_preparation .
 # full pipeline, 10 samples (~12 hours on 14 cores)
 snakemake --cores 14
 
+# independent replicate, GSE150500 (10 samples, ~2x95 bp reads)
+snakemake --cores 14 --config samples=samples_exp2.csv
+
 # analysis
 Rscript 01_baseline.R            # CpG count, group means
 Rscript 02_dmc.R                 # DMC calling, two statistical models
@@ -278,7 +281,7 @@ Raw sequencing data, alignments and genome indices are not in this repository; e
 
 **Mappability is controlled at class level but not within families.** The SINE comparison excludes mappability as an explanation for LINE and LTR enrichment, since SINEs are equally repetitive, equally covered, and show none. But 14.4% of read pairs still align ambiguously and are discarded, and that loss concentrates in the youngest, most identical copies. Within a family, the elements actually measured are therefore biased toward the more diverged copies — which affects statements about *which* L1Md subfamily is most affected more than it affects the enrichment itself.
 
-**The independent replicate has not been analyzed.** [GSE150500](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE150500) is a second experiment from the same laboratory. The authors' 2025 follow-up reported 21 hypoDMCs in common between the two experiments, out of 2,837 and 1,503 respectively, and zero hyperDMCs in common. If both sets are overlap-inflated, near-zero overlap is the expected outcome.
+**The independent replicate has not been analyzed.** [GSE150500](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE150500) is a second experiment from the same laboratory. The authors' 2025 follow-up reported 21 hypoDMCs in common between the two experiments, out of 2,837 and 1,503 respectively, and zero hyperDMCs in common. If both sets are overlap-inflated, near-zero overlap is the expected outcome. The pipeline is configured for it (`samples_exp2.csv`, run accessions SRR11785721-730). It differs from experiment 1 in three ways that matter: Illumina HiSeq 2500 rather than HiSeq X Ten, paired 95 bp reads rather than 151 bp, and 17.2-22.3 million read pairs per sample rather than 23.1-31.6 million. The M-bias exclusions carried over from C1 are end-relative and should transfer, but the internal artifact at Read 1 position 120 was a product of 150-151 bp fragments and must be looked for again in the experiment-2 M-bias files before those coverage files are trusted.
 
 **M-bias exclusions were derived from one control sample** and verified on one arsenic sample, not all ten.
 
