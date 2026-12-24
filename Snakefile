@@ -3,11 +3,11 @@
 #   experiment 2: GSE150500 / SRP261480  (samples_exp2.csv)
 # Run from the project root:
 #   snakemake --cores 14                 # experiment 1
-#   snakemake --cores 14 --config samples=samples_exp2.csv download=ena   # experiment 2
+#   snakemake --cores 14 --config samples=samples_exp2.csv download=s3    # experiment 2
 import csv, os
 
 SAMPLES  = config.get("samples", "samples.csv")
-DOWNLOAD = config.get("download", "sra")   # "sra" (prefetch) or "ena" (parallel HTTP)
+DOWNLOAD = config.get("download", "sra")   # "sra" (prefetch) or "s3" (parallel HTTP)
 with open(SAMPLES) as f:
     ROWS = {row["run"]: row for row in csv.DictReader(f)}
 RUNS = list(ROWS)
@@ -17,41 +17,43 @@ ALIGNED = os.path.abspath("data/aligned")
 METH = os.path.abspath("data/methylation")
 METH_PS = os.path.abspath("data/methylation_paperstyle")
 
+# M-bias exclusions for the honest extraction arm. Defaults are the experiment-1
+# values (C1, 151 bp reads). Experiment 2 needs ignore_3prime=3: its Read 1 ends
+# sit at 98-100% methylation in SRR11785722 (83% adapter reads) and the exp-1
+# two-base trim left position 99 in at 96%.
+IGNORE_R2    = config.get("ignore_r2", 2)
+IGNORE_3P    = config.get("ignore_3prime", 2)
+IGNORE_3P_R2 = config.get("ignore_3prime_r2", 1)
+
 rule all:
     input:
         expand("data/methylation/{run}_1_val_1_bismark_bt2_pe.bismark.cov.gz", run=RUNS),
         expand("data/methylation_paperstyle/{run}_1_val_1_bismark_bt2_pe.bismark.cov.gz", run=RUNS)
 
 # 1. Download and convert to FASTQ (deleted after trimming)
-#    default: prefetch + fasterq-dump (SRA). experiment 2 uses download=ena.
-if DOWNLOAD == "ena":
-    # ENA serves the same reads as gzipped FASTQ. Each connection is throttled
-    # to ~100 KB/s here while the link sustains ~2.5-5 MB/s in aggregate, so
-    # scripts/ena_download.sh fetches 8 byte ranges per file in parallel and
-    # verifies the md5 from the ENA report.
+#    default: prefetch + fasterq-dump (NCBI). experiment 2 uses download=s3.
+if DOWNLOAD == "s3":
+    # NCBI's public SRA bucket on AWS. prefetch throttled to ~70 KB/s and ENA
+    # dropped connections; S3 sustains ~4.5 MB/s across 8 range connections
+    # and is reliable, so the per-run .sra file is fetched in 16 MB ranges by
+    # scripts/range_download.sh and unpacked locally by fasterq-dump.
     rule download:
         output:
             r1=temp("data/raw/{run}_1.fastq"),
             r2=temp("data/raw/{run}_2.fastq")
         params:
-            fq1=lambda w: ROWS[w.run]["fastq1"],
-            fq2=lambda w: ROWS[w.run]["fastq2"],
-            md5_1=lambda w: ROWS[w.run]["md5_1"],
-            md5_2=lambda w: ROWS[w.run]["md5_2"]
+            url=lambda w: "https://sra-pub-run-odp.s3.amazonaws.com/sra/%s/%s" % (w.run, w.run)
         # 6: at most two samples download at once (2 x 6 <= 14), and a download
-        # can overlap with one align (8 + 6 = 14). Keeps transient FASTQs to
-        # about two samples on disk at a time.
+        # can overlap with one align (8 + 6 = 14).
         threads: 6
         priority: 1
         log: "logs/download/{run}.log"
         shell:
             """
             mkdir -p data/raw
-            scripts/ena_download.sh 'https://{params.fq1}' data/raw/{wildcards.run}_1.fastq.gz {params.md5_1} 8 > {log} 2>&1
-            scripts/ena_download.sh 'https://{params.fq2}' data/raw/{wildcards.run}_2.fastq.gz {params.md5_2} 8 >> {log} 2>&1
-            gunzip -c data/raw/{wildcards.run}_1.fastq.gz > data/raw/{wildcards.run}_1.fastq
-            gunzip -c data/raw/{wildcards.run}_2.fastq.gz > data/raw/{wildcards.run}_2.fastq
-            rm -f data/raw/{wildcards.run}_*.fastq.gz
+            scripts/range_download.sh '{params.url}' data/raw/{wildcards.run}.sra '' 8 16 > {log} 2>&1
+            fasterq-dump -e 6 -p -o data/raw/{wildcards.run} -t data/raw data/raw/{wildcards.run}.sra >> {log} 2>&1
+            rm -f data/raw/{wildcards.run}.sra
             """
 else:
     rule download:
@@ -114,7 +116,7 @@ rule extract:
     log: "logs/extract/{run}.log"
     shell:
         "bismark_methylation_extractor -p --gzip --bedGraph "
-        "--ignore_r2 2 --ignore_3prime 2 --ignore_3prime_r2 1 "
+        "--ignore_r2 {IGNORE_R2} --ignore_3prime {IGNORE_3P} --ignore_3prime_r2 {IGNORE_3P_R2} "
         "-o {METH} {input} > {log} 2>&1 "
         "&& rm -f {METH}/C??_*_{wildcards.run}_1_val_1_bismark_bt2_pe.txt.gz"
 

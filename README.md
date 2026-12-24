@@ -195,7 +195,7 @@ Orchestrated with Snakemake; one sample is downloaded, trimmed, aligned and extr
 | Single Bismark instance, `-p 6` | 24 GB RAM. Bismark requires ~10–16 GB per instance; `--parallel 4` on the mouse genome would need ~48 GB. Giving Bowtie2 six search threads instead gave a 5.1× speedup (5 h 52 m → 1 h 09 m per sample) at identical mapping efficiency |
 | `--ignore_r2 2 --ignore_3prime 2 --ignore_3prime_r2 1` | Derived from M-bias analysis (below) |
 | `destrand = FALSE` | Bismark coverage files carry no strand column. Confirmed unnecessary: the paper's CpG count is bracketed by the two processing modes without destranding |
-| Experiment 2 downloaded from ENA, not SRA | The SRA route (`prefetch`) throttled to ~100 KB/s per connection and dropped transfers; ENA serves the same reads as gzipped FASTQ and sustains ~4 MB/s across 8 parallel ranges. Every file is md5-checked against the ENA report (`scripts/ena_download.sh`) |
+| Experiment 2 downloaded from the NCBI S3 bucket, not `prefetch` | `prefetch` throttled to ~70 KB/s and dropped transfers, and ENA dropped connections mid-transfer under concurrency and intermittently served a stale md5. NCBI's public SRA bucket (`sra-pub-run-odp.s3.amazonaws.com`) sustains ~4.5 MB/s across 8 parallel 16 MB ranges and is reliable, so the `.sra` is fetched by `scripts/range_download.sh` and unpacked locally by `fasterq-dump` |
 | No coverage ceiling in the primary analysis | The published analysis applied none; adding one would make this something other than a reproduction. Reported separately as a sensitivity analysis |
 
 ### M-bias exclusions
@@ -241,8 +241,8 @@ gunzip mm10.fa.gz && bismark_genome_preparation .
 snakemake --cores 14
 
 # independent replicate, GSE150500 (10 samples, ~2x95 bp reads)
-# download=ena pulls FASTQ from ENA in parallel (8 ranges per file, md5-checked)
-snakemake --cores 14 --config samples=samples_exp2.csv download=ena
+# download=s3 pulls the .sra from NCBI's S3 bucket in parallel 16 MB ranges
+snakemake --cores 14 --config samples=samples_exp2.csv download=s3
 
 # analysis
 Rscript 01_baseline.R            # CpG count, group means
