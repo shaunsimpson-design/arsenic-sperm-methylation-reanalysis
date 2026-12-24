@@ -1,0 +1,8 @@
+"group","n","median_cov_exp1","median_cov_exp2","median_infl_exp1","median_infl_exp2","pct_infl_ge15_exp1","pct_infl_ge15_exp2"
+"shared CpG background",1708276,550,452,1.997,1,70.5,34
+"exp1 hypoDMC (shared set)",3006,728,514,2,1.002,94.6,35.6
+"exp2 hypoDMC (shared set)",1381,726,810,2,1.975,90.6,81.1
+"shared hypoDMC (both experiments)",20,901,1068,2,1.981,100,94.7
+"exp1 hyperDMC (shared set)",860,588,424,2,1.01,95.6,32.9
+"exp2 hyperDMC (shared set)",432,526,565,2,1.951,86,66.6
+"shared hyperDMC (both experiments)",0,NA,NA,NA,NA,NA,NA

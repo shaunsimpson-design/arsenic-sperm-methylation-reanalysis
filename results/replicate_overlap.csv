@@ -1,0 +1,6 @@
+"set","n_exp1","n_exp2","observed","expected","ratio","p_poisson","p_hypergeom"
+"hypoDMC (q<=0.01 & <=-10%)",3006,1381,20,2.43,8.23,2.11e-12,1.8e-12
+"hyperDMC (q<=0.01 & >=10%)",860,432,0,0.22,0,1,1
+"large difference (|diff|>=10%, no q)",23331,26261,2791,358.66,7.78,0,0
+"large hypo (diff<=-10%, no q)",16348,18349,1515,175.6,8.63,0,0
+"large hyper (diff>=10%, no q)",6983,7912,282,32.34,8.72,4.35e-159,8.64e-163

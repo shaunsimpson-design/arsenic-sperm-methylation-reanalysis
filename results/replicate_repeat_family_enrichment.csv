@@ -1,0 +1,17 @@
+"set","family","n_fg","pct_fg","pct_bg","odds_ratio","p"
+"1. E2 paper-style hypoDMC (q<=.01 & >=10%)","L1Md_A",78,5.346,1.5,3.71,4.64e-21
+"1. E2 paper-style hypoDMC (q<=.01 & >=10%)","L1Md_F",119,8.156,3.216,2.67,2.46e-19
+"1. E2 paper-style hypoDMC (q<=.01 & >=10%)","L1Md_T",80,5.483,1.558,3.67,2.97e-21
+"1. E2 paper-style hypoDMC (q<=.01 & >=10%)","IAPE",42,2.879,0.66,4.46,8.88e-15
+"2. E2 paper-style hypo >=10% (no q filter)","L1Md_A",1025,4.645,1.5,3.2,1.98e-205
+"2. E2 paper-style hypo >=10% (no q filter)","L1Md_F",1993,9.032,3.216,2.99,0
+"2. E2 paper-style hypo >=10% (no q filter)","L1Md_T",846,3.834,1.558,2.52,8.47e-116
+"2. E2 paper-style hypo >=10% (no q filter)","IAPE",576,2.61,0.66,4.04,3.07e-158
+"3. E2 honest hypo >=10% (no q filter)","L1Md_A",961,4.862,1.58,3.18,2.48e-191
+"3. E2 honest hypo >=10% (no q filter)","L1Md_F",1877,9.496,3.368,3.01,0
+"3. E2 honest hypo >=10% (no q filter)","L1Md_T",724,3.663,1.569,2.39,1.17e-89
+"3. E2 honest hypo >=10% (no q filter)","IAPE",477,2.413,0.666,3.69,3.08e-118
+"4. E2 honest hyper >=10% (direction control)","L1Md_A",270,3.37,1.58,2.17,6.72e-29
+"4. E2 honest hyper >=10% (direction control)","L1Md_F",580,7.238,3.368,2.24,1.38e-62
+"4. E2 honest hyper >=10% (direction control)","L1Md_T",176,2.196,1.569,1.41,1.83e-05
+"4. E2 honest hyper >=10% (direction control)","IAPE",140,1.747,0.666,2.65,4.74e-23

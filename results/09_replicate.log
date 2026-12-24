@@ -1,0 +1,281 @@
+methylKit version: 1.38.0 
+
+=== (1) EXPERIMENT 2, PAPER-STYLE ARM ===
+Reading exp2 paper-style coverage files (mincov = 10) ...
+Received list of locations.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+  uniting ...
+uniting...
+exp2 paper-style CpGs (>=10x in all 10): 1,922,069
+  control : 39.92 +/- 0.13 %
+  arsenic : 39.70 +/- 0.12 %
+  difference: -0.218 points  (t-test p = 0.2481)
+
+Chromosome mean differences (arsenic - control), exp2 paper-style:
+  chr1   chr2   chr3   chr4   chr5   chr6   chr7   chr8   chr9  chr10  chr11 
+-0.257 -0.145 -0.343 -0.128 -0.204 -0.271 -0.242 -0.190 -0.167 -0.288 -0.085 
+ chr12  chr13  chr14  chr15  chr16  chr17  chr18  chr19   chrX   chrY 
+-0.195 -0.287 -0.249 -0.161 -0.289 -0.188 -0.356 -0.118 -0.655 -1.470 
+
+=== (2) EXPERIMENT 2, HONEST ARM ===
+Reading exp2 honest coverage files (mincov = 10) ...
+Received list of locations.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+Uncompressing file.
+Reading file.
+  uniting ...
+uniting...
+exp2 honest CpGs (>=10x in all 10): 1,780,457
+  control : 41.10 +/- 0.12 %
+  arsenic : 40.86 +/- 0.12 %
+  difference: -0.242 points  (t-test p = 0.192)
+
+=== (3) DMC CALLS, EXPERIMENT 2 ===
+two groups detected:
+ will calculate methylation difference as the difference of
+treatment (group: 1) - control (group: 0)
+[E2 paper-style, own CpG set]
+  tested 1,922,069 | hypoDMC 1,459 | hyperDMC 487 | 2.9 min
+two groups detected:
+ will calculate methylation difference as the difference of
+treatment (group: 1) - control (group: 0)
+[E2 honest, own CpG set]
+  tested 1,780,457 | hypoDMC 57 | hyperDMC 12 | 2.7 min
+
+=== (4) SHARED 20-SAMPLE CpG SET AND OVERLAP ===
+exp1 CpGs 2,135,275 | exp2 CpGs 1,922,069 | shared (>=10x in all 20) 1,708,276
+two groups detected:
+ will calculate methylation difference as the difference of
+treatment (group: 1) - control (group: 0)
+[E1 paper-style, shared CpG set]
+  tested 1,708,276 | hypoDMC 3,006 | hyperDMC 860 | 3.0 min
+two groups detected:
+ will calculate methylation difference as the difference of
+treatment (group: 1) - control (group: 0)
+[E2 paper-style, shared CpG set]
+  tested 1,708,276 | hypoDMC 1,381 | hyperDMC 432 | 2.9 min
+
+Overlap between experiments on the shared CpG set:
+                                  set n_exp1 n_exp2 observed expected ratio
+           hypoDMC (q<=0.01 & <=-10%)   3006   1381       20     2.43  8.23
+           hyperDMC (q<=0.01 & >=10%)    860    432        0     0.22  0.00
+ large difference (|diff|>=10%, no q)  23331  26261     2791   358.66  7.78
+        large hypo (diff<=-10%, no q)  16348  18349     1515   175.60  8.63
+        large hyper (diff>=10%, no q)   6983   7912      282    32.34  8.72
+ p_poisson p_hypergeom
+  2.11e-12    1.80e-12
+  1.00e+00    1.00e+00
+  0.00e+00    0.00e+00
+  0.00e+00    0.00e+00
+ 4.35e-159   8.64e-163
+
+Published (2025 follow-up, their shared set): hypo 2,837 vs 1,503, common 21;  hyper 690 vs 402, common 0
+Expected hypo overlap from published counts at our N: 2837*1503/N = 2.50
+
+Effect-size correlation across the shared CpG set:
+  all shared CpGs                               n=1,708,276  Pearson r=+0.0549  Spearman=+0.0294
+  CpGs large-diff in either experiment          n=   46,801  Pearson r=+0.0040  Spearman=-0.0546
+  CpGs DMC in either experiment                 n=    5,653  Pearson r=-0.0340  Spearman=-0.1060
+  shared hypoDMCs                               n=       20  Pearson r=+0.2855  Spearman=+0.3083
+
+=== (5) DOUBLE-COUNTING SIGNATURE OF SHARED DMCs ===
+                              group       n median_cov_exp1 median_cov_exp2
+              shared CpG background 1708276             550             452
+          exp1 hypoDMC (shared set)    3006             728             514
+          exp2 hypoDMC (shared set)    1381             726             810
+  shared hypoDMC (both experiments)      20             901            1068
+         exp1 hyperDMC (shared set)     860             588             424
+         exp2 hyperDMC (shared set)     432             526             565
+ shared hyperDMC (both experiments)       0              NA              NA
+ median_infl_exp1 median_infl_exp2 pct_infl_ge15_exp1 pct_infl_ge15_exp2
+            1.997            1.000               70.5               34.0
+            2.000            1.002               94.6               35.6
+            2.000            1.975               90.6               81.1
+            2.000            1.981              100.0               94.7
+            2.000            1.010               95.6               32.9
+            2.000            1.951               86.0               66.6
+               NA               NA                 NA                 NA
+            site   chr     start exp1_diff   exp1_q exp2_diff   exp2_q
+  chr10:99110166 chr10  99110166    -13.10 3.73e-03    -14.12 2.56e-03
+ chr13:113270541 chr13 113270541    -17.00 1.29e-03    -12.97 9.11e-03
+   chr14:3116127 chr14   3116127    -12.75 3.05e-03    -12.13 5.27e-03
+  chr14:54234030 chr14  54234030    -12.24 6.33e-03    -10.73 6.11e-04
+  chr16:30521683 chr16  30521683    -11.16 4.19e-03    -11.25 5.66e-04
+  chr16:79007330 chr16  79007330    -15.43 4.40e-03    -20.06 2.82e-05
+  chr16:89897885 chr16  89897885    -15.56 5.10e-03    -19.22 2.20e-04
+  chr16:92485889 chr16  92485889    -12.62 2.52e-03    -11.78 9.65e-03
+  chr19:61329821 chr19  61329821    -16.18 2.92e-05    -10.45 6.96e-04
+  chr2:115500836  chr2 115500836    -13.06 9.78e-04    -12.53 7.40e-05
+  chr3:123013622  chr3 123013622    -10.22 9.20e-03    -10.93 1.13e-03
+   chr3:94479714  chr3  94479714    -10.31 1.91e-03    -11.80 5.34e-06
+  chr4:126648565  chr4 126648565    -18.19 7.77e-04    -12.27 4.35e-03
+  chr4:150889791  chr4 150889791    -11.41 9.07e-03    -14.79 2.28e-03
+  chr4:150889852  chr4 150889852    -12.27 3.41e-03    -19.00 3.61e-03
+   chr5:96879419  chr5  96879419    -11.30 9.52e-03    -16.32 1.47e-06
+  chr6:130337568  chr6 130337568    -12.43 8.67e-03    -13.46 6.46e-04
+  chr7:135768101  chr7 135768101    -17.27 2.13e-05    -16.23 2.99e-03
+    chr7:3212192  chr7   3212192    -16.22 9.79e-03    -24.34 7.45e-03
+   chrY:86556099  chrY  86556099    -16.21 7.92e-04    -12.34 7.05e-03
+ exp1_cov_paperstyle exp2_cov_paperstyle exp1_cov_honest exp2_cov_honest
+                1047                1093             523             555
+                 773                 907             386             459
+                 758                 900             379             451
+                1038                1717             519             871
+                 963                1183             482             616
+                 775                 843             387             425
+                 746                 778             373             392
+                 902                 861             451             436
+                1117                2098             558            1059
+                 650                1044             326             525
+                1083                1477             542             745
+                1233                1942             615             974
+                 686                1205             343             608
+                 668                 741             334             381
+                 665                 385             332             385
+                 930                1417             465             710
+                1038                1426             519             718
+                1149                 820             574             431
+                 607                 300             314              NA
+                 900                1221             450             617
+ exp1_inflation exp2_inflation           kind
+           2.00           1.97 shared hypoDMC
+           2.00           1.98 shared hypoDMC
+           2.00           2.00 shared hypoDMC
+           2.00           1.97 shared hypoDMC
+           2.00           1.92 shared hypoDMC
+           2.00           1.98 shared hypoDMC
+           2.00           1.98 shared hypoDMC
+           2.00           1.97 shared hypoDMC
+           2.00           1.98 shared hypoDMC
+           1.99           1.99 shared hypoDMC
+           2.00           1.98 shared hypoDMC
+           2.00           1.99 shared hypoDMC
+           2.00           1.98 shared hypoDMC
+           2.00           1.94 shared hypoDMC
+           2.00           1.00 shared hypoDMC
+           2.00           2.00 shared hypoDMC
+           2.00           1.99 shared hypoDMC
+           2.00           1.90 shared hypoDMC
+           1.93             NA shared hypoDMC
+           2.00           1.98 shared hypoDMC
+
+=== (6) REPEAT ENRICHMENT, EXPERIMENT 2 ===
+5,333,739 repeat records
+Classifying backgrounds ...
+
+=== 1. E2 paper-style hypoDMC (q<=.01 & >=10%) ===
+         class n_fg pct_fg pct_bg odds_ratio        p
+          LINE  325  22.28   7.82       3.38 8.29e-66
+           LTR  219  15.01   5.76       2.89 2.04e-37
+          SINE   31   2.12   3.53       0.59 2.75e-03
+           DNA    3   0.21   0.30       0.68 8.08e-01
+ Simple_repeat    4   0.27   1.42       0.19 1.91e-05
+          none  851  58.33  78.99       0.37 9.46e-71
+
+=== 2. E2 paper-style hypo >=10% (no q filter) ===
+         class  n_fg pct_fg pct_bg odds_ratio        p
+          LINE  4541  20.58   7.82       3.05 0.00e+00
+           LTR  3658  16.58   5.76       3.25 0.00e+00
+          SINE   890   4.03   3.53       1.15 6.85e-05
+           DNA    93   0.42   0.30       1.40 2.04e-03
+ Simple_repeat    57   0.26   1.42       0.18 3.30e-71
+          none 12593  57.07  78.99       0.35 0.00e+00
+
+=== 3. E2 honest hypo >=10% (no q filter) ===
+         class  n_fg pct_fg pct_bg odds_ratio        p
+          LINE  4180  21.15   8.11       3.04 0.00e+00
+           LTR  3321  16.80   5.92       3.21 0.00e+00
+          SINE   831   4.20   3.62       1.17 2.16e-05
+           DNA    86   0.44   0.31       1.39 3.92e-03
+ Simple_repeat    43   0.22   1.33       0.16 1.70e-63
+          none 11108  56.20  78.73       0.35 0.00e+00
+
+=== 4. E2 honest hyper >=10% (direction control) ===
+         class n_fg pct_fg pct_bg odds_ratio         p
+          LINE 1234  15.40   8.11       2.06 4.30e-102
+           LTR  955  11.92   5.92       2.15  8.47e-90
+          SINE  311   3.88   3.62       1.07  2.19e-01
+           DNA   22   0.27   0.31       0.88  6.16e-01
+ Simple_repeat    9   0.11   1.33       0.08  3.43e-34
+          none 5428  67.74  78.73       0.57 8.38e-115
+
+Named subfamilies, experiment 2:
+                                          set family n_fg pct_fg pct_bg
+   1. E2 paper-style hypoDMC (q<=.01 & >=10%) L1Md_A   78  5.346  1.500
+   1. E2 paper-style hypoDMC (q<=.01 & >=10%) L1Md_F  119  8.156  3.216
+   1. E2 paper-style hypoDMC (q<=.01 & >=10%) L1Md_T   80  5.483  1.558
+   1. E2 paper-style hypoDMC (q<=.01 & >=10%)   IAPE   42  2.879  0.660
+   2. E2 paper-style hypo >=10% (no q filter) L1Md_A 1025  4.645  1.500
+   2. E2 paper-style hypo >=10% (no q filter) L1Md_F 1993  9.032  3.216
+   2. E2 paper-style hypo >=10% (no q filter) L1Md_T  846  3.834  1.558
+   2. E2 paper-style hypo >=10% (no q filter)   IAPE  576  2.610  0.660
+        3. E2 honest hypo >=10% (no q filter) L1Md_A  961  4.862  1.580
+        3. E2 honest hypo >=10% (no q filter) L1Md_F 1877  9.496  3.368
+        3. E2 honest hypo >=10% (no q filter) L1Md_T  724  3.663  1.569
+        3. E2 honest hypo >=10% (no q filter)   IAPE  477  2.413  0.666
+ 4. E2 honest hyper >=10% (direction control) L1Md_A  270  3.370  1.580
+ 4. E2 honest hyper >=10% (direction control) L1Md_F  580  7.238  3.368
+ 4. E2 honest hyper >=10% (direction control) L1Md_T  176  2.196  1.569
+ 4. E2 honest hyper >=10% (direction control)   IAPE  140  1.747  0.666
+ odds_ratio         p
+       3.71  4.64e-21
+       2.67  2.46e-19
+       3.67  2.97e-21
+       4.46  8.88e-15
+       3.20 1.98e-205
+       2.99  0.00e+00
+       2.52 8.47e-116
+       4.04 3.07e-158
+       3.18 2.48e-191
+       3.01  0.00e+00
+       2.39  1.17e-89
+       3.69 3.08e-118
+       2.17  6.72e-29
+       2.24  1.38e-62
+       1.41  1.83e-05
+       2.65  4.74e-23
+
+Coverage by repeat class, exp2 honest arm (summed over 10 samples):
+ class       n q25 median q75
+  LINE  144319 290    415 568
+   LTR  105433 258    369 530
+  SINE   64501 245    348 496
+  none 1401758 258    364 507
+
+Done.

@@ -1,0 +1,5 @@
+"subset","n","pearson","spearman"
+"all shared CpGs",1708276,0.0549,0.0294
+"CpGs large-diff in either experiment",46801,0.004,-0.0546
+"CpGs DMC in either experiment",5653,-0.034,-0.106
+"shared hypoDMCs",20,0.2855,0.3083
